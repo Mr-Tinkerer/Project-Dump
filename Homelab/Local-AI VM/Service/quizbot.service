@@ -1,0 +1,14 @@
+[Unit]
+Description=Telegram quiz bot
+After=llama-server.service
+Wants=llama-server.service
+ConditionPathExists=%h/quiz/token
+
+[Service]
+WorkingDirectory=%h/quiz
+ExecStart=/usr/bin/python3 %h/quiz/quizbot.py
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target
