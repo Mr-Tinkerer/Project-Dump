@@ -9,6 +9,12 @@
 #
 # Requires: jq, niri, notify-send
 
+# The Claude desktop app sends its own notifications, so skip its sessions.
+# This is checked per session: terminal sessions still notify while the app is open.
+if [ "$CLAUDE_CODE_ENTRYPOINT" = "claude-desktop" ]; then
+    exit 0
+fi
+
 ICON="$HOME/.claude/clawd.svg"
 
 input=$(cat)
