@@ -1,0 +1,17 @@
+[Unit]
+Description=Container
+
+[Container]
+Image=docker.io/syncthing/syncthing:latest
+ContainerName=syncthing
+Network=host
+
+# needed to make the uuid 1000 work inside the container
+UserNS=keep-id
+Volume=%h/syncthing/:/var/syncthing/:Z
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
